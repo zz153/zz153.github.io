@@ -1,17 +1,17 @@
 
 <!DOCTYPE html>
 <html lang="en-NZ">
-
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Zohaib Rana, PhD | Data, AI & Biomedical Science</title>
 
-<meta name="description" content="Zohaib Rana, PhD — Senior Analyst at the University of Otago, AI postgraduate student, biomedical scientist and creator of ChurBro. Explore research, technology and music.">
+<meta name="description" content="Zohaib Rana, PhD — Senior Analyst, biomedical scientist, AI postgraduate student, technology developer and music creator based in Dunedin, New Zealand.">
 
 <meta property="og:title" content="Zohaib Rana, PhD | Data, AI & Biomedical Science">
-<meta property="og:description" content="Data, science, technology and creativity in Dunedin, New Zealand.">
+<meta property="og:description" content="Science, data, technology and creativity.">
 <meta property="og:url" content="https://zz153.github.io/">
 <meta property="og:image" content="https://zz153.github.io/1756174962910.png">
 
@@ -26,7 +26,7 @@
     --line: #d7dfd8;
     --accent: #146b59;
     --dark: #123b34;
-    --white: #fff;
+    --white: #ffffff;
     --serif: Georgia, 'Times New Roman', serif;
     --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
@@ -98,7 +98,7 @@ p {
 
 .skip {
     position: absolute;
-    left: -999px;
+    left: -9999px;
 }
 
 .skip:focus {
@@ -246,6 +246,17 @@ p {
 
 .btn-outline:hover {
     background: #e8eee7;
+}
+
+.btn-linkedin {
+    background: #0a66c2;
+    border-color: #0a66c2;
+    color: white;
+}
+
+.btn-linkedin:hover {
+    background: #004182;
+    color: white;
 }
 
 /* CAREER HIGHLIGHTS */
@@ -452,7 +463,8 @@ p {
 }
 
 .chip,
-.tag {
+.tag,
+.research-tag {
     display: inline-block;
     border: 1px solid var(--line);
     background: var(--paper);
@@ -460,6 +472,16 @@ p {
     padding: 4px 9px;
     font-size: .78rem;
     color: var(--muted);
+}
+
+.research-tag {
+    align-self: flex-start;
+    margin-bottom: 12px;
+}
+
+.research-icon {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
 }
 
 /* PUBLICATIONS */
@@ -537,15 +559,11 @@ p {
     color: #c9e2d7;
 }
 
-.nav-links[hidden] {
-    display: none;
-}
-
 .small {
     font-size: .86rem;
 }
 
-/* TABLET RESPONSIVENESS */
+/* TABLET */
 
 @media (max-width: 900px) {
 
@@ -567,7 +585,7 @@ p {
     }
 }
 
-/* MOBILE RESPONSIVENESS */
+/* MOBILE */
 
 @media (max-width: 700px) {
 
@@ -616,7 +634,7 @@ p {
     }
 
     .hero h1 {
-        font-size: 3.7rem;
+        font-size: clamp(2.6rem, 11vw, 3.7rem);
     }
 
     .stats {
@@ -636,6 +654,10 @@ p {
 
     .feature {
         padding: 24px;
+    }
+
+    .feature-visual {
+        padding: 18px;
     }
 
     .pub-item {
@@ -666,27 +688,30 @@ p {
 
 <header class="site-nav">
 
-    <nav class="wrap nav-inner" aria-label="Main navigation">
+<nav class="wrap nav-inner" aria-label="Main navigation">
 
-        <a class="brand" href="#home">Zohaib Rana, PhD</a>
+    <a class="brand" href="#home">
+        Zohaib Rana, PhD
+    </a>
 
-        <button class="menu" aria-expanded="false"
-                aria-controls="navigation">
-            Menu
-        </button>
+    <button class="menu"
+            aria-expanded="false"
+            aria-controls="navigation">
+        Menu
+    </button>
 
-        <div class="nav-links" id="navigation">
+    <div class="nav-links" id="navigation">
 
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#research">Research</a>
-            <a href="#music">Music</a>
-            <a href="#contact">Contact</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#music">Music</a>
+        <a href="#contact">Contact</a>
 
-        </div>
+    </div>
 
-    </nav>
+</nav>
 
 </header>
 
@@ -707,7 +732,8 @@ p {
         </h1>
 
         <p class="role">
-            Senior Analyst · Biomedical Scientist (PhD) · AI Postgraduate Student
+            Senior Analyst · Biomedical Scientist (PhD) ·
+            AI Postgraduate Student
         </p>
 
         <p class="intro">
@@ -720,6 +746,15 @@ p {
 
             <a class="btn btn-primary" href="#projects">
                 Explore my work
+            </a>
+
+            <!-- CORRECT LINKEDIN PROFILE -->
+
+            <a class="btn btn-linkedin"
+               href="https://www.linkedin.com/in/zohaib-rana-65ba44127/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Connect on LinkedIn ↗
             </a>
 
             <a class="btn btn-outline" href="#contact">
@@ -738,7 +773,8 @@ p {
              alt="Portrait of Zohaib Rana">
 
         <figcaption>
-            Zohaib Rana · University of Otago, Aotearoa New Zealand
+            Zohaib Rana · University of Otago,
+            Aotearoa New Zealand
         </figcaption>
 
     </figure>
@@ -802,12 +838,19 @@ p {
             </p>
 
             <p>
+                My technology experience extends from scientific
+                data analysis and electronic laboratory notebook
+                implementation to developing independent
+                public-facing web applications.
+            </p>
+
+            <p>
                 From biomedical sciences in Sheffield and molecular
                 pathology in Leicester to research in Dunedin,
                 I’ve enjoyed working across disciplines and building
                 things that make a difference. Outside work,
-                I develop independent technology projects,
-                communicate science and create music.
+                I develop technology projects, communicate science
+                and create music.
             </p>
 
         </div>
@@ -885,7 +928,8 @@ p {
                     data; developing reporting and forecasting
                     workflows; evaluating space utilisation and
                     data quality across property, sensor and
-                    booking systems.
+                    booking systems. Supporting strategic campus
+                    planning and space optimisation.
                 </p>
 
             </article>
@@ -933,11 +977,15 @@ p {
 
                 <time>2024 – 2025</time>
 
-                <h3>Consultant · RNAFold.AI</h3>
+                <h3>
+                    Consultant · RNAFold.AI
+                </h3>
 
                 <p>
                     Computational approaches supporting RNA
                     therapeutic design and preclinical development.
+                    Work contributed to a Therapeutics Innovation
+                    Australia Pipeline Accelerator Grant.
                 </p>
 
             </article>
@@ -953,7 +1001,8 @@ p {
 
                 <p>
                     Biological data analysis, reproducible workflows
-                    and translational cancer research.
+                    and translational cancer research, supporting
+                    therapeutic development and commercialisation.
                 </p>
 
             </article>
@@ -992,23 +1041,29 @@ p {
                 <span class="chip">Grant writing</span>
                 <span class="chip">TCGA / GTEx / CGGA</span>
 
-                <!-- SCINOTE AND RESEARCH DATA MANAGEMENT -->
+                <!-- SCINOTE SKILLS -->
 
                 <span class="chip">SciNote</span>
-                <span class="chip">Electronic laboratory notebooks (ELN)</span>
+                <span class="chip">Electronic laboratory notebooks</span>
                 <span class="chip">Scientific data management</span>
                 <span class="chip">Research software implementation</span>
                 <span class="chip">Data governance</span>
                 <span class="chip">GLP-aligned documentation</span>
+                <span class="chip">Research workflow design</span>
 
             </div>
 
             <p class="small" style="margin-top:18px">
+
                 For my broader professional experience and
-                qualifications, see
-                <a href="https://www.linkedin.com/in/zohaib-rana-65ba44127/">
-                    LinkedIn
-                </a>.
+                qualifications, see my
+
+                <a href="https://www.linkedin.com/in/zohaib-rana-65ba44127/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn profile.
+                </a>
+
             </p>
 
         </div>
@@ -1051,12 +1106,22 @@ p {
 
             <div class="actions">
 
-                <a class="btn" href="https://churbro.net">
+                <a class="btn"
+                   href="https://churbro.net"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
                     Visit ChurBro ↗
+
                 </a>
 
-                <a class="btn" href="https://github.com/zz153/churbro">
+                <a class="btn"
+                   href="https://github.com/zz153/churbro"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
                     Source code ↗
+
                 </a>
 
             </div>
@@ -1109,8 +1174,8 @@ p {
             </p>
 
             <p>
-                The aim is to support GLP-aligned documentation
-                and regulatory readiness.
+                The aim is to support GLP-aligned documentation,
+                data integrity and regulatory readiness.
             </p>
 
         </div>
@@ -1150,7 +1215,9 @@ p {
 
         <article class="tile">
 
-            <p class="kicker">Healthcare · Concept</p>
+            <p class="kicker">
+                Healthcare · Concept
+            </p>
 
             <h3>Recovery Fingerprint</h3>
 
@@ -1163,31 +1230,40 @@ p {
 
         <article class="tile">
 
-            <p class="kicker">Science communication</p>
+            <p class="kicker">
+                Science communication
+            </p>
 
             <h3>Future With a Pulse</h3>
 
             <p>
                 A science communication initiative exploring
-                the intersection of AI, health and biomedical research.
+                the intersection of AI, health and biomedical research,
+                making scientific advances accessible and meaningful.
             </p>
 
         </article>
 
         <article class="tile">
 
-            <p class="kicker">Learning · In progress</p>
+            <p class="kicker">
+                Learning · In progress
+            </p>
 
             <h3>Applied AI &amp; data projects</h3>
 
             <p>
-                Developing my practical capabilities in Python,
+                Developing practical capabilities in Python,
                 machine learning and AI through postgraduate
                 study and independent experiments.
             </p>
 
-            <a href="https://github.com/zz153">
+            <a href="https://github.com/zz153"
+               target="_blank"
+               rel="noopener noreferrer">
+
                 Explore GitHub ↗
+
             </a>
 
         </article>
@@ -1243,8 +1319,12 @@ p {
 
             <span class="research-tag">NZ RNA Platform</span>
 
-            <a href="https://github.com/zz153/flu-vaccine-design-distance-analysis">
+            <a href="https://github.com/zz153/flu-vaccine-design-distance-analysis"
+               target="_blank"
+               rel="noopener noreferrer">
+
                 View repository ↗
+
             </a>
 
         </div>
@@ -1264,8 +1344,12 @@ p {
 
             <span class="research-tag">Preprint 2025</span>
 
-            <a href="https://github.com/zz153/GBM_Neoantigen_Pipeline">
+            <a href="https://github.com/zz153/GBM_Neoantigen_Pipeline"
+               target="_blank"
+               rel="noopener noreferrer">
+
                 View repository ↗
+
             </a>
 
         </div>
@@ -1285,8 +1369,12 @@ p {
 
             <span class="research-tag">Published 2026</span>
 
-            <a href="https://github.com/zz153/GBM_lncRNA_Networks">
+            <a href="https://github.com/zz153/GBM_lncRNA_Networks"
+               target="_blank"
+               rel="noopener noreferrer">
+
                 View repository ↗
+
             </a>
 
         </div>
@@ -1473,10 +1561,10 @@ p {
 
     <p class="section-label">06 / Community</p>
 
-    <h2>Beyond the day job</h2>
+    <h2>Beyond the day job.</h2>
 
     <p class="section-subtitle">
-        Science, culture, and care — connecting communities
+        Science, culture and care — connecting communities
         in Dunedin and beyond.
     </p>
 
@@ -1503,7 +1591,7 @@ p {
                 Workshops at the NZ International Science Festival
                 (2025) and STEM events at Bait al-Hikam for refugee
                 and migrant communities. Making science accessible
-                to those who need it most.
+                to wider communities.
             </p>
 
         </div>
@@ -1597,7 +1685,9 @@ p {
             </p>
 
             <a class="btn btn-outline"
-               href="https://open.spotify.com/track/6S5txxsisWuILDyNzRt6kA">
+               href="https://open.spotify.com/track/6S5txxsisWuILDyNzRt6kA"
+               target="_blank"
+               rel="noopener noreferrer">
 
                 Listen to featured track on Spotify ↗
 
@@ -1657,24 +1747,46 @@ p {
 
         <div class="footer-links">
 
-            <a href="https://www.linkedin.com/in/zohaib-rana-65ba44127/">
+            <!-- CORRECT LINKEDIN URL -->
+
+            <a href="https://www.linkedin.com/in/zohaib-rana-65ba44127/"
+               target="_blank"
+               rel="noopener noreferrer">
+
                 LinkedIn ↗
+
             </a>
 
-            <a href="https://github.com/zz153">
+            <a href="https://github.com/zz153"
+               target="_blank"
+               rel="noopener noreferrer">
+
                 GitHub ↗
+
             </a>
 
-            <a href="https://scholar.google.com/citations?user=tHFOZsAAAAAJ&amp;hl=en">
+            <a href="https://scholar.google.com/citations?user=tHFOZsAAAAAJ&amp;hl=en"
+               target="_blank"
+               rel="noopener noreferrer">
+
                 Google Scholar ↗
+
             </a>
 
-            <a href="https://orcid.org/0000-0002-5171-501X">
+            <a href="https://orcid.org/0000-0002-5171-501X"
+               target="_blank"
+               rel="noopener noreferrer">
+
                 ORCID ↗
+
             </a>
 
-            <a href="https://churbro.net">
+            <a href="https://churbro.net"
+               target="_blank"
+               rel="noopener noreferrer">
+
                 ChurBro ↗
+
             </a>
 
         </div>
@@ -1688,7 +1800,7 @@ p {
 
 </footer>
 
-<!-- MOBILE NAVIGATION AND AUTOMATIC COPYRIGHT YEAR -->
+<!-- MOBILE NAVIGATION -->
 
 <script>
 
