@@ -1,968 +1,1634 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-NZ">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zohaib Rana, PhD</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-        :root {
-            --teal: #0d9488;
-            --teal-light: #ccfbf1;
-            --teal-mid: #5eead4;
-            --teal-dark: #0f766e;
-            --ink: #0f172a;
-            --ink-mid: #334155;
-            --ink-light: #64748b;
-            --surface: #f8fafc;
-            --white: #ffffff;
-            --border: #e2e8f0;
-            --serif: 'DM Serif Display', Georgia, serif;
-            --sans: 'DM Sans', system-ui, sans-serif;
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: var(--sans);
-            background: var(--white);
-            color: var(--ink);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* NAV */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255,255,255,0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            z-index: 100;
-            padding: 0 6%;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .nav-logo {
-            font-family: var(--serif);
-            font-size: 1.2rem;
-            color: var(--ink);
-            text-decoration: none;
-            letter-spacing: -0.02em;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 2.5rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--ink-light);
-            font-size: 0.88rem;
-            font-weight: 500;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover { color: var(--teal); }
-
-        /* HERO */
-        .hero {
-            min-height: 100vh;
-            padding: 120px 6% 80px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            background: var(--white);
-            position: relative;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            top: 0; right: 0;
-            width: 45%;
-            height: 100%;
-            background: var(--surface);
-            z-index: 0;
-            clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
-        }
-
-        .hero-text { z-index: 1; }
-
-        .hero-tag {
-            display: inline-block;
-            background: var(--teal-light);
-            color: var(--teal-dark);
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 0.4rem 1rem;
-            border-radius: 100px;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h1 {
-            font-family: var(--serif);
-            font-size: clamp(2.8rem, 5vw, 4.2rem);
-            line-height: 1.1;
-            letter-spacing: -0.03em;
-            color: var(--ink);
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h1 em {
-            font-style: italic;
-            color: var(--teal);
-        }
-
-        .hero-desc {
-            font-size: 1.1rem;
-            color: var(--ink-mid);
-            line-height: 1.75;
-            max-width: 480px;
-            margin-bottom: 2.5rem;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 0.8rem 2rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.92rem;
-            text-decoration: none;
-            transition: all 0.2s;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: var(--teal);
-            color: white;
-            border: 2px solid var(--teal);
-        }
-
-        .btn-primary:hover {
-            background: var(--teal-dark);
-            border-color: var(--teal-dark);
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--teal);
-            border: 2px solid var(--teal);
-        }
-
-        .btn-outline:hover {
-            background: var(--teal-light);
-            transform: translateY(-2px);
-        }
-
-        .hero-image {
-            z-index: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero-image img {
-            width: 320px;
-            height: 320px;
-            object-fit: cover;
-            object-position: top;
-            border-radius: 50%;
-            box-shadow: 0 24px 60px rgba(13,148,136,0.2);
-            border: 5px solid white;
-            outline: 3px solid var(--teal-mid);
-        }
-
-        .hero-stats {
-            display: flex;
-            gap: 2.5rem;
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border);
-        }
-
-        .hero-stat-num {
-            font-family: var(--serif);
-            font-size: 2rem;
-            color: var(--teal);
-            display: block;
-            line-height: 1;
-            margin-bottom: 0.25rem;
-        }
-
-        .hero-stat-label {
-            font-size: 0.8rem;
-            color: var(--ink-light);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        /* SECTIONS */
-        section {
-            padding: 6rem 6%;
-        }
-
-        .section-alt { background: var(--surface); }
-
-        .section-label {
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--teal);
-            margin-bottom: 0.75rem;
-        }
-
-        .section-title {
-            font-family: var(--serif);
-            font-size: clamp(2rem, 3.5vw, 2.8rem);
-            letter-spacing: -0.02em;
-            color: var(--ink);
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-
-        .section-subtitle {
-            font-size: 1.05rem;
-            color: var(--ink-mid);
-            max-width: 560px;
-            line-height: 1.75;
-            margin-bottom: 3.5rem;
-        }
-
-        /* ABOUT */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 5rem;
-            align-items: start;
-        }
-
-        .about-text p {
-            font-size: 1.05rem;
-            color: var(--ink-mid);
-            line-height: 1.8;
-            margin-bottom: 1.25rem;
-        }
-
-        .about-cards {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .about-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.25rem 1.5rem;
-            border-left: 3px solid var(--teal);
-        }
-
-        .about-card h4 {
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: var(--ink);
-            margin-bottom: 0.5rem;
-        }
-
-        .about-card p {
-            font-size: 0.88rem;
-            color: var(--ink-light);
-            line-height: 1.6;
-        }
-
-        /* RESEARCH */
-        .research-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .research-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .research-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 3px;
-            background: linear-gradient(90deg, var(--teal), var(--teal-mid));
-            opacity: 0;
-            transition: opacity 0.2s;
-        }
-
-        .research-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(13, 148, 136, 0.12);
-            border-color: var(--teal-mid);
-        }
-
-        .research-card:hover::before { opacity: 1; }
-
-        .research-icon {
-            width: 44px;
-            height: 44px;
-            background: var(--teal-light);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .research-card h3 {
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--ink);
-            margin-bottom: 0.75rem;
-            line-height: 1.3;
-        }
-
-        .research-card p {
-            font-size: 0.9rem;
-            color: var(--ink-light);
-            line-height: 1.7;
-        }
-
-        .research-tag {
-            display: inline-block;
-            margin-top: 1rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--teal-dark);
-            background: var(--teal-light);
-            padding: 0.25rem 0.75rem;
-            border-radius: 100px;
-        }
-
-        /* SKILLS */
-        .skills-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            max-width: 800px;
-        }
-
-        .skill {
-            background: var(--white);
-            border: 1px solid var(--border);
-            color: var(--ink-mid);
-            padding: 0.5rem 1.2rem;
-            border-radius: 100px;
-            font-size: 0.88rem;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .skill:hover {
-            border-color: var(--teal);
-            color: var(--teal-dark);
-            background: var(--teal-light);
-        }
-
-        /* PUBLICATIONS */
-        .pub-stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 3.5rem;
-        }
-
-        .pub-stat {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.5rem;
-            text-align: center;
-        }
-
-        .pub-stat-num {
-            font-family: var(--serif);
-            font-size: 2.4rem;
-            color: var(--teal);
-            display: block;
-            line-height: 1;
-            margin-bottom: 0.5rem;
-        }
-
-        .pub-stat-label {
-            font-size: 0.82rem;
-            color: var(--ink-light);
-            line-height: 1.4;
-        }
-
-        .pub-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .pub-item {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.5rem;
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 1.25rem;
-            align-items: start;
-        }
-
-        .pub-year {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--teal-dark);
-            background: var(--teal-light);
-            padding: 0.3rem 0.7rem;
-            border-radius: 6px;
-            white-space: nowrap;
-        }
-
-        .pub-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--ink);
-            margin-bottom: 0.3rem;
-            line-height: 1.4;
-        }
-
-        .pub-meta {
-            font-size: 0.83rem;
-            color: var(--ink-light);
-        }
-
-        .pub-journal {
-            font-style: italic;
-            color: var(--teal-dark);
-        }
-
-        .pub-link {
-            display: inline-block;
-            margin-top: 0.4rem;
-            font-size: 0.8rem;
-            color: var(--teal);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .pub-link:hover { text-decoration: underline; }
-
-        /* COMMUNITY */
-        .community-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .community-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.75rem;
-        }
-
-        .community-card .icon {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .community-card h3 {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--ink);
-            margin-bottom: 0.5rem;
-        }
-
-        .community-card p {
-            font-size: 0.88rem;
-            color: var(--ink-light);
-            line-height: 1.65;
-        }
-
-        .community-card a {
-            display: inline-block;
-            margin-top: 0.75rem;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--teal);
-            text-decoration: none;
-        }
-
-        /* MUSIC */
-        .music-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: start;
-        }
-
-        .music-text p {
-            font-size: 1.05rem;
-            color: var(--ink-mid);
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-        }
-
-        /* CONTACT */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-            align-items: start;
-        }
-
-        .contact-text p {
-            font-size: 1.05rem;
-            color: var(--ink-mid);
-            line-height: 1.8;
-            margin-bottom: 2rem;
-        }
-
-        .contact-detail {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-            color: var(--ink-mid);
-        }
-
-        .contact-detail span:first-child {
-            width: 20px;
-            text-align: center;
-            font-size: 1rem;
-        }
-
-        .contact-links-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-            margin-top: 2rem;
-        }
-
-        .contact-link {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.75rem 1rem;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            text-decoration: none;
-            color: var(--ink-mid);
-            font-size: 0.88rem;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .contact-link:hover {
-            border-color: var(--teal);
-            color: var(--teal-dark);
-            background: var(--teal-light);
-        }
-
-        /* FOOTER */
-        footer {
-            background: var(--ink);
-            color: #94a3b8;
-            text-align: center;
-            padding: 2.5rem 6%;
-            font-size: 0.85rem;
-        }
-
-        footer a { color: var(--teal-mid); text-decoration: none; }
-
-        /* ANIMATIONS */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 900px) {
-            .hero { grid-template-columns: 1fr; text-align: center; }
-            .hero::after { display: none; }
-            .hero-image { order: -1; }
-            .hero-image img { width: 220px; height: 220px; }
-            .hero-desc { margin: 0 auto 2.5rem; }
-            .hero-buttons { justify-content: center; }
-            .hero-stats { justify-content: center; }
-            .about-grid, .contact-grid, .music-grid { grid-template-columns: 1fr; gap: 2rem; }
-            .pub-stats { grid-template-columns: repeat(2, 1fr); }
-            .nav-links { gap: 1.2rem; }
-            .nav-links a { font-size: 0.78rem; }
-        }
-
-        @media (max-width: 600px) {
-            nav { padding: 0 4%; }
-            section { padding: 4rem 4%; }
-            .hero { padding: 100px 4% 60px; }
-            .pub-stats { grid-template-columns: repeat(2, 1fr); }
-            .nav-links { display: none; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Zohaib Rana, PhD | Data, AI & Biomedical Science</title>
+
+<meta name="description" content="Zohaib Rana, PhD — Senior Analyst at the University of Otago, AI postgraduate student, biomedical scientist and creator of ChurBro. Explore research, technology and music.">
+
+<meta property="og:title" content="Zohaib Rana, PhD | Data, AI & Biomedical Science">
+<meta property="og:description" content="Data, science, technology and creativity in Dunedin, New Zealand.">
+<meta property="og:url" content="https://zz153.github.io/">
+<meta property="og:image" content="https://zz153.github.io/1756174962910.png">
+
+<link rel="canonical" href="https://zz153.github.io/">
+
+<style>
+
+:root {
+    --ink: #162b30;
+    --muted: #51656a;
+    --paper: #f7f8f3;
+    --line: #d7dfd8;
+    --accent: #146b59;
+    --dark: #123b34;
+    --white: #fff;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 16px/1.65 var(--sans);
+}
+
+a {
+    color: var(--accent);
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    color: #0b473b;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #ae6f1c;
+    outline-offset: 4px;
+}
+
+h1, h2, h3, p {
+    margin: 0 0 1rem;
+}
+
+h1, h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -.045em;
+    line-height: 1.06;
+}
+
+h1 {
+    font-size: clamp(3.3rem, 7.5vw, 6.3rem);
+}
+
+h2 {
+    font-size: clamp(2.2rem, 4vw, 3.7rem);
+}
+
+h3 {
+    font-size: 1.1rem;
+    line-height: 1.35;
+}
+
+p {
+    color: var(--muted);
+}
+
+.wrap, .section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 48px;
+}
+
+.skip {
+    position: absolute;
+    left: -999px;
+}
+
+.skip:focus {
+    left: 12px;
+    top: 12px;
+    z-index: 20;
+    background: white;
+    padding: 10px;
+}
+
+/* NAVIGATION */
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(247, 248, 243, .98);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 74px;
+}
+
+.brand {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    letter-spacing: -.04em;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    font-size: .86rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.menu {
+    display: none;
+}
+
+/* HOMEPAGE */
+
+.hero {
+    padding-top: 72px;
+    padding-bottom: 65px;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    align-items: center;
+    gap: 64px;
+}
+
+.eyebrow,
+.section-label,
+.kicker {
+    font-size: .75rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+}
+
+.hero .role {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 1.02rem;
+}
+
+.hero .intro {
+    font-size: 1.16rem;
+    max-width: 640px;
+}
+
+.photo {
+    margin: 0;
+    position: relative;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 4px 100px 4px 4px;
+}
+
+.photo figcaption {
+    font-size: .78rem;
+    margin-top: 12px;
+    color: var(--muted);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 11px 19px;
+    font-weight: 650;
+    font-size: .9rem;
+    border-radius: 4px;
+    border: 1px solid var(--accent);
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--dark);
+    color: white;
+}
+
+.btn-outline:hover {
+    background: #e8eee7;
+}
+
+/* CAREER HIGHLIGHTS */
+
+.stats {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding-top: 25px;
+    padding-bottom: 25px;
+}
+
+.stat strong {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.stat span {
+    display: block;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding-top: 75px;
+    padding-bottom: 75px;
+}
+
+.section + .section {
+    border-top: 1px solid var(--line);
+}
+
+.section-subtitle {
+    max-width: 760px;
+    font-size: 1.06rem;
+    margin-bottom: 30px;
+}
+
+.two {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+}
+
+.grid,
+.community-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.tile,
+.research-card,
+.community-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.tile p,
+.research-card p,
+.community-card p {
+    font-size: .93rem;
+}
+
+.tile a,
+.research-card a,
+.community-card a {
+    font-size: .88rem;
+    font-weight: 650;
+    margin-top: auto;
+}
+
+.tile .kicker {
+    font-size: .68rem;
+}
+
+/* FEATURED PROJECT */
+
+.feature {
+    background: var(--dark);
+    color: white;
+    padding: 35px;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.feature h3 {
+    font: 2.6rem/1.1 var(--serif);
+    letter-spacing: -.035em;
+}
+
+.feature p,
+.feature .kicker {
+    color: #c9e2d7;
+}
+
+.feature a {
+    color: white;
+}
+
+.feature .btn {
+    border-color: #a2c9b9;
+}
+
+.feature .btn:hover {
+    background: #235549;
+}
+
+.feature-visual {
+    padding: 25px;
+    border: 1px solid #658d7d;
+    border-radius: 6px;
+}
+
+.feature-visual div {
+    border-bottom: 1px solid #658d7d;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    color: #e1f0e9;
+}
+
+.feature-visual div:last-child {
+    border: none;
+}
+
+/* PROFESSIONAL EXPERIENCE */
+
+.timeline {
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+}
+
+.job {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.job:before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+.job time {
+    font-size: .78rem;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: .03em;
+}
+
+.job h3 {
+    margin: 4px 0;
+}
+
+.job p {
+    margin: 0;
+    font-size: .94rem;
+}
+
+.panel {
+    padding: 25px;
+    background: #e9eee7;
+    border-radius: 7px;
+}
+
+.panel h3 {
+    margin-bottom: .5rem;
+}
+
+.panel ul {
+    padding-left: 20px;
+    color: var(--muted);
+    margin: 0 0 22px;
+}
+
+/* TECHNICAL SKILLS */
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip,
+.tag {
+    display: inline-block;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 3px;
+    padding: 4px 9px;
+    font-size: .78rem;
+    color: var(--muted);
+}
+
+/* PUBLICATIONS */
+
+.pub-item {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    gap: 18px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+}
+
+.pub-year {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: .9rem;
+}
+
+.pub-title {
+    color: var(--ink);
+    font-weight: 650;
+    margin: 0 0 4px;
+}
+
+.pub-meta {
+    font-size: .89rem;
+    margin: 0 0 5px;
+}
+
+.pub-link {
+    font-size: .85rem;
+}
+
+/* MUSIC */
+
+.music-embed {
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+}
+
+.music-note {
+    font-size: .84rem;
+}
+
+/* FOOTER */
+
+.footer {
+    background: var(--dark);
+    color: white;
+}
+
+.footer .wrap {
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+.footer p,
+.footer a {
+    color: #deebe4;
+}
+
+.footer h2 {
+    font-size: 2.8rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 18px 0 30px;
+}
+
+.footer small {
+    color: #c9e2d7;
+}
+
+.nav-links[hidden] {
+    display: none;
+}
+
+.small {
+    font-size: .86rem;
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .wrap, .section {
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+
+    .hero {
+        gap: 35px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .grid, .community-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .wrap, .section {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .nav-inner {
+        min-height: 62px;
+        flex-wrap: wrap;
+        gap: 0;
+    }
+
+    .menu {
+        display: block;
+        border: 1px solid var(--line);
+        background: transparent;
+        border-radius: 4px;
+        padding: 8px 12px;
+        color: var(--ink);
+        font: inherit;
+        font-size: .85rem;
+    }
+
+    .nav-links {
+        display: none;
+        flex-basis: 100%;
+        padding: 10px 0 17px;
+        gap: 14px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 45px;
+        padding-bottom: 40px;
+        gap: 28px;
+    }
+
+    .photo {
+        max-width: 400px;
+    }
+
+    .hero h1 {
+        font-size: 3.7rem;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+    }
+
+    .section {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+    .two, .feature, .grid, .community-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .feature {
+        padding: 24px;
+    }
+
+    .pub-item {
+        grid-template-columns: 50px 1fr;
+        gap: 12px;
+    }
+
+    .footer .wrap {
+        padding-top: 35px;
+        padding-bottom: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+</style>
 </head>
+
 <body>
 
-<nav>
-    <a href="#home" class="nav-logo">Zohaib Rana</a>
-    <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#community">Community</a></li>
-        <li><a href="#music">Music</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-</nav>
+<a class="skip" href="#home">Skip to content</a>
 
-<section id="home" class="hero">
-    <div class="hero-text">
-        <span class="hero-tag">Postdoctoral Fellow · University of Otago</span>
-        <h1>RNA Therapeutics &amp; <em>Cancer Biology</em> Researcher</h1>
-        <p class="hero-desc">Building computational pipelines and RNA-based therapeutics for brain cancer, vaccine design, and cancer biomarker discovery. Based in Dunedin, New Zealand.</p>
-        <div class="hero-buttons">
-            <a href="#research" class="btn btn-primary">View Research</a>
-            <a href="#contact" class="btn btn-outline">Get in Touch</a>
-        </div>
-        <div class="hero-stats">
-            <div>
-                <span class="hero-stat-num">21</span>
-                <span class="hero-stat-label">Publications</span>
-            </div>
-            <div>
-                <span class="hero-stat-num">15.3</span>
-                <span class="hero-stat-label">Top Impact Factor</span>
-            </div>
+<!-- NAVIGATION -->
+
+<header class="site-nav">
+
+    <nav class="wrap nav-inner" aria-label="Main navigation">
+
+        <a class="brand" href="#home">Zohaib Rana, PhD</a>
+
+        <button class="menu" aria-expanded="false"
+                aria-controls="navigation">
+            Menu
+        </button>
+
+        <div class="nav-links" id="navigation">
+
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#research">Research</a>
+            <a href="#music">Music</a>
+            <a href="#contact">Contact</a>
 
         </div>
+
+    </nav>
+
+</header>
+
+<main>
+
+<!-- HOMEPAGE -->
+
+<section class="wrap hero" id="home">
+
+    <div>
+
+        <p class="eyebrow">
+            Dunedin, New Zealand · Data / Science / Technology
+        </p>
+
+        <h1>
+            Curiosity without <em>boundaries.</em>
+        </h1>
+
+        <p class="role">
+            Senior Analyst · Biomedical Scientist (PhD) · AI Postgraduate Student
+        </p>
+
+        <p class="intro">
+            Kia ora, I’m Zohaib. I turn complex data into useful
+            insights, explore how science and technology can
+            improve everyday life, and make music along the way.
+        </p>
+
+        <div class="actions">
+
+            <a class="btn btn-primary" href="#projects">
+                Explore my work
+            </a>
+
+            <a class="btn btn-outline" href="#contact">
+                Get in touch
+            </a>
+
+        </div>
+
     </div>
-    <div class="hero-image">
-        <img src="1756174962910.png" alt="Zohaib Rana, PhD">
-    </div>
+
+    <figure class="photo">
+
+        <img src="1756174962910.png"
+             width="800"
+             height="800"
+             alt="Portrait of Zohaib Rana">
+
+        <figcaption>
+            Zohaib Rana · University of Otago, Aotearoa New Zealand
+        </figcaption>
+
+    </figure>
+
 </section>
 
-<section id="about" class="section-alt fade-in">
-    <p class="section-label">Background</p>
-    <h2 class="section-title">About Me</h2>
-    <div class="about-grid">
-        <div class="about-text">
-            <p>I am a Postdoctoral Fellow at the University of Otago's Department of Pharmacy, working at the intersection of RNA biology, cancer genomics, and computational bioinformatics. My research focuses on developing lipid nanoparticle encapsulations for small molecules, RNA-based therapeutic strategies for brain cancers, multi-omics biomarker pipelines, and computational vaccine design.</p>
-            <p>My journey has taken me from biomedical sciences in Sheffield to molecular pathology in Leicester, clinical lab training in Muscat and Karachi, and now to the cutting edge of RNA therapeutics in Dunedin. Alongside my research, I work as a Support Worker at Community Care Trust, providing person-centred care that grounds my science in real human impact.</p>
-            <p>I bridge academia and biotechnology — translating discoveries into real-world applications.</p>
-        </div>
-        <div class="about-cards">
-            <div class="about-card">
-                <h4>🏆 Awards & Recognition</h4>
-                <p>KiwiNet Emerging Innovator Award (2024) · TIA Pipeline Accelerator Grant PI (2025, AUD $50,000) · Support Worker of the Month (Feb 2026)</p>
-            </div>
-            <div class="about-card">
-                <h4>🔬 Research Focus</h4>
-                <p>RNA therapeutics · Brain Cancer · Multi-omics analysis · mRNA vaccine design · Cancer biomarker discovery · Neoantigen prediction</p>
-            </div>
-            <div class="about-card">
-                <h4>💡 Innovation & IP</h4>
-                <p>Co-inventor on lncRNA cancer target discovery platform (Otago Innovation Ltd, 2025)</p>
-            </div>
-            <div class="about-card">
-                <h4>🎓 Education</h4>
-                <p>PhD Pharmacology & Toxicology, University of Otago (2021) · MSc Molecular Pathology, University of Leicester (Merit) · BSc Biomedical Sciences, University of Sheffield</p>
-            </div>
-        </div>
-    </div>
-</section>
+<!-- CAREER HIGHLIGHTS -->
 
-<section id="research" class="fade-in">
-    <p class="section-label">Work</p>
-    <h2 class="section-title">Research & Projects</h2>
-    <p class="section-subtitle">From wet lab RNA therapeutics to computational pipelines — spanning academic research, open-source tools, and translational science.</p>
-    <div class="research-grid">
-        <div class="research-card">
-            <div class="research-icon">🧬</div>
-            <h3>RNA Therapeutics for Brain Cancer</h3>
-            <p>Contributing to MBIE-funded programmes in the Department of Pharmacy, developing lipid nanoparticle encapsulations for small molecules and RNA-based therapeutic strategies for brain cancers and Parkinson's disease.</p>
-            <span class="research-tag">MBIE Funded</span>
-        </div>
-        <div class="research-card">
-            <div class="research-icon">💉</div>
-            <h3>Computational Vaccine Design</h3>
-            <p>Building multi-lineage influenza vaccine pipelines (H1N1, H3N2, VicB) using phylogenetics, evolutionary distance analysis, and immunoinformatics through the NZ RNA Platform Grant.</p>
-            <span class="research-tag">NZ RNA Platform</span>
-        </div>
-        <div class="research-card">
-            <div class="research-icon">🎯</div>
-            <h3>GBM Neoantigen Discovery</h3>
-            <p>Computational pipeline for clonal neoantigen identification in IDH-wildtype GBM using TCGA mutation data, VAF-based clonality filtering, and NetMHCpan-4.2 HLA binding prediction.</p>
-            <span class="research-tag">Preprint 2025</span>
-        </div>
-        <div class="research-card">
-            <div class="research-icon">🔗</div>
-            <h3>ceRNA Networks in Brain Cancer</h3>
-            <p>Published analysis of competing endogenous RNA networks revealing clinically relevant hub lncRNAs in GBM across TCGA and GTEx cohorts using ENCORI and miRTarBase interaction data.</p>
-            <span class="research-tag">Published 2026</span>
-        </div>
-        <div class="research-card">
-            <div class="research-icon">📊</div>
-            <h3>Survival Biomarker Frameworks</h3>
-            <p>Reproducible cross-cohort survival biomarker discovery pipeline integrating TCGA, GTEx, and CGGA with Cox regression, permutation benchmarking, and meta-analysis for robust biomarker identification.</p>
-            <span class="research-tag">Open Source</span>
-        </div>
-        <div class="research-card">
-            <div class="research-icon">🛒</div>
-            <h3>ChurBro</h3>
-            <p>Real-world web app comparing meat prices across Dunedin supermarkets (New World, PAK'nSAVE, Woolworths). Built with Playwright scrapers, static JSON API, and GitHub Pages hosting.</p>
-            <a href="https://churbro.net" target="_blank" style="display:inline-block; margin-top:0.75rem; font-size:0.82rem; font-weight:600; color:var(--teal); text-decoration:none;">Visit churbro.net →</a>
-        </div>
-    </div>
-</section>
+<div class="wrap stats" aria-label="Career highlights">
 
-<section id="skills" class="section-alt fade-in">
-    <p class="section-label">Expertise</p>
-    <h2 class="section-title">Skills & Tools</h2>
-    <p class="section-subtitle">A broad toolkit across wet lab, computational, and clinical domains.</p>
-    <div class="skills-wrap">
-        <span class="skill">RNA Therapeutics</span>
-        <span class="skill">Antisense Oligonucleotides</span>
-        <span class="skill">Lipid Nanoparticles</span>
-        <span class="skill">Cancer Biology</span>
-        <span class="skill">Brain Cancer</span>
-        <span class="skill">Bioinformatics</span>
-        <span class="skill">Multi-omics Analysis</span>
-        <span class="skill">WGCNA</span>
-        <span class="skill">DESeq2</span>
-        <span class="skill">Survival Analysis</span>
-        <span class="skill">R</span>
-        <span class="skill">Python</span>
-        <span class="skill">Playwright</span>
-        <span class="skill">Machine Learning</span>
-        <span class="skill">mRNA Vaccine Design</span>
-        <span class="skill">NetMHCpan</span>
-        <span class="skill">TCGA / GTEx / CGGA</span>
-        <span class="skill">HDAC Inhibitors</span>
-        <span class="skill">Drug Discovery</span>
-        <span class="skill">Grant Writing</span>
-        <span class="skill">Person-Centred Care</span>
-        <span class="skill">Clinical Data Analysis</span>
+    <div class="stat">
+        <strong>21</strong>
+        <span>Peer-reviewed publications</span>
     </div>
-</section>
 
-<section id="publications" class="fade-in">
-    <p class="section-label">Output</p>
-    <h2 class="section-title">Publications & Impact</h2>
-    <p class="section-subtitle">21 peer-reviewed publications spanning RNA biology, cancer therapeutics, computational genomics, and drug discovery.</p>
-    <div class="pub-stats">
-        <div class="pub-stat">
-            <span class="pub-stat-num">21</span>
-            <span class="pub-stat-label">Peer-Reviewed Publications</span>
-        </div>
-        <div class="pub-stat">
-            <span class="pub-stat-num">15.3</span>
-            <span class="pub-stat-label">Highest Impact Factor</span>
-        </div>
-        <div class="pub-stat">
-            <span class="pub-stat-num">1</span>
-            <span class="pub-stat-label">Patent Disclosure Filed</span>
-        </div>
-        <div class="pub-stat">
-            <span class="pub-stat-num">$50K</span>
-            <span class="pub-stat-label">TIA Grant as PI (AUD)</span>
-        </div>
+    <div class="stat">
+        <strong>PhD</strong>
+        <span>Pharmacology &amp; Toxicology</span>
     </div>
-    <div class="pub-list">
-        <div class="pub-item">
-            <span class="pub-year">2026</span>
-            <div>
-                <p class="pub-title">Comprehensive ceRNA Profiling Uncovers Clinically Relevant Hub lncRNAs in Glioblastoma</p>
-                <p class="pub-meta">Rana Z*, Grans J. <span class="pub-journal">Bioinformatics and Biology Insights</span> (IF: 3.8) · *Corresponding author</p>
-                <a href="https://doi.org/10.1177/11779322251411169" target="_blank" class="pub-link">doi: 10.1177/11779322251411169 →</a>
-            </div>
-        </div>
-        <div class="pub-item">
-            <span class="pub-year">2025</span>
-            <div>
-                <p class="pub-title">Computational Identification of Clonal Neoantigens in IDH-Wildtype Glioblastoma Through Integrated Genomic Filtering and HLA Prediction</p>
-                <p class="pub-meta">Rana Z. <span class="pub-journal">Research Square</span> (Preprint)</p>
-                <a href="https://doi.org/10.21203/rs.3.rs-8351369/v1" target="_blank" class="pub-link">doi: 10.21203/rs.3.rs-8351369/v1 →</a>
-            </div>
-        </div>
-        <div class="pub-item">
-            <span class="pub-year">2022</span>
-            <div>
-                <p class="pub-title">Exploring the Mechanism and Suggesting HDAC Inhibitors in AR-null Prostate Cancer Using Multivariate Analyses and Data-Mining Techniques</p>
-                <p class="pub-meta">Rana Z, Smith PF, Rosengren RJ. <span class="pub-journal">Bioinformatics and Biology Insights</span> (IF: 2.1)</p>
-            </div>
-        </div>
-        <div class="pub-item">
-            <span class="pub-year">2021</span>
-            <div>
-                <p class="pub-title">Anti-proliferative, Anti-angiogenic and Safety Profiles of Novel HDAC Inhibitors for Metastatic Castration-Resistant Prostate Cancer</p>
-                <p class="pub-meta">Rana Z et al. <span class="pub-journal">Pharmaceuticals</span> (IF: 5.9)</p>
-            </div>
-        </div>
-        <div class="pub-item">
-            <span class="pub-year">2020</span>
-            <div>
-                <p class="pub-title">A Multitargeted Approach: Organorhodium Anticancer Agent Based on Vorinostat as a Potent Histone Deacetylase Inhibitor</p>
-                <p class="pub-meta">Hanif M, Arshad J, Rana Z et al. <span class="pub-journal">Angewandte Chemie International Edition</span> (IF: 15.3)</p>
-            </div>
-        </div>
-    </div>
-    <p style="margin-top: 2rem; text-align: center;">
-        <a href="https://scholar.google.com/citations?user=tHFOZsAAAAAJ&hl=en" target="_blank" class="btn btn-outline">View all publications on Google Scholar →</a>
-    </p>
-</section>
 
-<section id="community" class="section-alt fade-in">
-    <p class="section-label">Beyond the Lab</p>
-    <h2 class="section-title">Community Engagement</h2>
-    <p class="section-subtitle">Science, culture, and care — connecting communities in Dunedin and beyond.</p>
-    <div class="community-grid">
-        <div class="community-card">
-            <span class="icon">📻</span>
-            <h3>Radio Host — Chit Chat with PAO</h3>
-            <p>Fortnightly programme on OAR FM 105.4 exploring culture, science, and social issues. Recipient of the Multilingual Programme Award. Available on Spotify and Apple Podcasts (2024–Present).</p>
-        </div>
-        <div class="community-card">
-            <span class="icon">🔬</span>
-            <h3>Science Outreach</h3>
-            <p>Workshops at the NZ International Science Festival (2025) and STEM events at Bait al-Hikam for refugee and migrant communities. Making science accessible to those who need it most.</p>
-        </div>
-        <div class="community-card">
-            <span class="icon">🤝</span>
-            <h3>Pakistan Community of Otago</h3>
-            <p>President (2024–2025) · Sports & Wellbeing Officer (2022–Present). Led events with 1500+ attendees, secured community funding, featured in Otago Daily Times.</p>
-        </div>
-        <div class="community-card">
-            <span class="icon">🎗️</span>
-            <h3>Cancer Society Volunteer</h3>
-            <p>Supported cancer awareness campaigns, fundraising, and patient-support activities with Cancer Society New Zealand (2018–2020).</p>
-        </div>
-        <div class="community-card">
-            <span class="icon">💭</span>
-            <h3>Mental Health Advocacy</h3>
-            <p>Wrote youth mental health commentary in The Express Tribune, raising awareness of community health challenges (2014–2016).</p>
-            <a href="https://tribune.com.pk/author/4141/zohaib-amjad" target="_blank">Read articles →</a>
-        </div>
-        <div class="community-card">
-            <span class="icon">🏏</span>
-            <h3>Cricket</h3>
-            <p>Selected for Oman Under-19 national cricket team (2008). Represented Sri Lankan School Muscat (2006–2010). Recipient of School Colours Award for sporting achievement.</p>
-        </div>
+    <div class="stat">
+        <strong>MSc AI</strong>
+        <span>Currently studying</span>
     </div>
-</section>
 
-<section id="music" class="fade-in">
-    <p class="section-label">Creative</p>
-    <h2 class="section-title">Music</h2>
-    <div class="music-grid">
-        <div class="music-text">
-            <p>Beyond the laboratory, music is where I find balance. I perform Urdu and Punjabi songs at community events and have released original music on Spotify.</p>
-            <p>Music connects me to culture and community in ways that science alone cannot — it is both a personal anchor and a way to share something authentic with the people around me.</p>
-            <a href="https://open.spotify.com/artist/" target="_blank" class="btn btn-outline" style="display:inline-block; margin-top: 0.5rem;">Listen on Spotify →</a>
-        </div>
+    <div class="stat">
+        <strong>ChurBro</strong>
+        <span>Independent technology project</span>
+    </div>
+
+</div>
+
+<!-- ABOUT ME -->
+
+<section id="about" class="section">
+
+    <p class="section-label">01 / About</p>
+
+    <h2>Science meets real-world problems.</h2>
+
+    <div class="two">
+
         <div>
-            <iframe style="border-radius:12px; width: 100%;" 
-                    src="https://open.spotify.com/embed/track/6S5txxsisWuILDyNzRt6kA?utm_source=generator" 
-                    height="152" 
-                    frameBorder="0" 
-                    allowfullscreen="" 
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                    loading="lazy"></iframe>
+
+            <p>
+                I’m a PhD-trained biomedical scientist and Senior
+                Analyst in Space, Property &amp; Campus Development
+                at the University of Otago. My work brings together
+                institutional data, reporting, forecasting and
+                space utilisation to support planning and
+                decision-making.
+            </p>
+
+            <p>
+                My research background spans computational genomics,
+                cancer biology, RNA therapeutics and drug discovery.
+                I’m also pursuing a Master of Science (Coursework)
+                in Artificial Intelligence, with an interest in
+                applying AI to healthcare and practical problems
+                beyond academia.
+            </p>
+
+            <p>
+                From biomedical sciences in Sheffield and molecular
+                pathology in Leicester to research in Dunedin,
+                I’ve enjoyed working across disciplines and building
+                things that make a difference. Outside work,
+                I develop independent technology projects,
+                communicate science and create music.
+            </p>
+
         </div>
+
+        <div class="panel">
+
+            <h3>Recognition &amp; innovation</h3>
+
+            <ul>
+
+                <li>KiwiNet Emerging Innovator Award (2024)</li>
+
+                <li>TIA Pipeline Accelerator Grant, AUD $50,000 (2025)</li>
+
+                <li>Co-inventor on lncRNA cancer target discovery platform (2025)</li>
+
+                <li>Support Worker of the Month (Feb 2026)</li>
+
+            </ul>
+
+            <h3>Education</h3>
+
+            <ul>
+
+                <li>
+                    MSc (Coursework), Artificial Intelligence —
+                    University of Otago, in progress
+                </li>
+
+                <li>
+                    PhD, Pharmacology &amp; Toxicology —
+                    University of Otago (2021)
+                </li>
+
+                <li>
+                    MSc, Molecular Pathology —
+                    University of Leicester (Merit)
+                </li>
+
+                <li>
+                    BSc, Biomedical Sciences —
+                    University of Sheffield
+                </li>
+
+            </ul>
+
+        </div>
+
     </div>
+
 </section>
 
-<section id="contact" class="section-alt fade-in">
-    <p class="section-label">Get in Touch</p>
-    <h2 class="section-title">Contact</h2>
-    <div class="contact-grid">
-        <div class="contact-text">
-            <p>Open to research collaborations, speaking engagements, and consulting projects in RNA therapeutics, cancer biology, and computational genomics.</p>
-            <div class="contact-detail">
-                <span>📍</span>
-                <span>Dunedin, New Zealand</span>
-            </div>
-            <div class="contact-detail">
-                <span>📧</span>
-                <span>Zohaib.rana@otago.ac.nz</span>
-            </div>
-            <div class="contact-detail">
-                <span>📱</span>
-                <span>+64 21 0226 1961</span>
-            </div>
+<!-- PROFESSIONAL EXPERIENCE -->
+
+<section id="experience" class="section">
+
+    <p class="section-label">02 / Experience</p>
+
+    <h2>From research to strategic analytics.</h2>
+
+    <div class="two">
+
+        <div class="timeline">
+
+            <article class="job">
+
+                <time>Aug 2026 – present</time>
+
+                <h3>
+                    Senior Analyst – Space · University of Otago
+                </h3>
+
+                <p>
+                    Integrating space, occupancy, staff and student
+                    data; developing reporting and forecasting
+                    workflows; evaluating space utilisation and
+                    data quality across property, sensor and
+                    booking systems.
+                </p>
+
+            </article>
+
+            <article class="job">
+
+                <time>2023 – 2026</time>
+
+                <h3>
+                    Postdoctoral Fellow · University of Otago
+                </h3>
+
+                <p>
+                    Research across Biochemistry and Pharmacy,
+                    including RNA therapeutics, cancer genomics,
+                    computational vaccine design and formulation
+                    science.
+                </p>
+
+            </article>
+
+            <article class="job">
+
+                <time>2024 – 2025</time>
+
+                <h3>Consultant · RNAFold.AI</h3>
+
+                <p>
+                    Computational approaches supporting RNA
+                    therapeutic design and preclinical development.
+                </p>
+
+            </article>
+
+            <article class="job">
+
+                <time>2021 – 2024</time>
+
+                <h3>
+                    Project Manager &amp; Research Scientist ·
+                    Amaroq Therapeutics
+                </h3>
+
+                <p>
+                    Biological data analysis, reproducible workflows
+                    and translational cancer research.
+                </p>
+
+            </article>
+
         </div>
-        <div class="contact-links-grid">
-            <a href="https://scholar.google.com/citations?user=tHFOZsAAAAAJ&hl=en" target="_blank" class="contact-link">📚 Google Scholar</a>
-            <a href="https://orcid.org/0000-0002-5171-501X" target="_blank" class="contact-link">🔬 ORCID</a>
-            <a href="https://www.linkedin.com/in/zohaib-rana" target="_blank" class="contact-link">💼 LinkedIn</a>
-            <a href="https://github.com/zz153" target="_blank" class="contact-link">💻 GitHub</a>
-            <a href="mailto:Zohaib.rana@otago.ac.nz" class="contact-link">✉️ Email Me</a>
-            <a href="https://churbro.net" target="_blank" class="contact-link">🥩 ChurBro</a>
+
+        <div>
+
+            <h3>Data, AI &amp; technical skills</h3>
+
+            <div class="chips">
+
+                <span class="chip">R</span>
+                <span class="chip">Python</span>
+                <span class="chip">Power BI</span>
+                <span class="chip">Power Query</span>
+                <span class="chip">SQL</span>
+                <span class="chip">Data visualisation</span>
+                <span class="chip">Statistical modelling</span>
+                <span class="chip">Forecasting</span>
+                <span class="chip">Data automation</span>
+                <span class="chip">NumPy</span>
+                <span class="chip">pandas</span>
+                <span class="chip">Matplotlib</span>
+                <span class="chip">Bioinformatics</span>
+                <span class="chip">Playwright</span>
+                <span class="chip">Multi-omics</span>
+                <span class="chip">Survival analysis</span>
+                <span class="chip">RNA therapeutics</span>
+                <span class="chip">Lipid nanoparticles</span>
+                <span class="chip">WGCNA</span>
+                <span class="chip">DESeq2</span>
+                <span class="chip">NetMHCpan</span>
+                <span class="chip">Drug discovery</span>
+                <span class="chip">Clinical data analysis</span>
+                <span class="chip">Grant writing</span>
+                <span class="chip">TCGA / GTEx / CGGA</span>
+
+            </div>
+
+            <p class="small" style="margin-top:18px">
+                For my broader professional experience and
+                qualifications, see
+                <a href="https://www.linkedin.com/in/zohaib-rana">
+                    LinkedIn
+                </a>.
+            </p>
+
         </div>
+
     </div>
+
 </section>
 
-<footer>
-    <p>© 2026 Zohaib Rana, PhD · Dunedin, New Zealand · <a href="https://zz153.github.io">zz153.github.io</a></p>
+<!-- INDEPENDENT PROJECTS -->
+
+<section id="projects" class="section">
+
+    <p class="section-label">03 / Independent projects</p>
+
+    <h2>Building things that are useful.</h2>
+
+    <p class="section-subtitle">
+        Technology projects and ideas driven by everyday
+        challenges and a curiosity about what data can do.
+    </p>
+
+    <!-- CHURBRO -->
+
+    <article class="feature">
+
+        <div>
+
+            <p class="kicker">
+                Featured project · Grocery price comparison
+            </p>
+
+            <h3>ChurBro</h3>
+
+            <p>
+                A web app built to make comparing meat prices
+                across Dunedin supermarkets easier.
+                Because cheap chops shouldn't require a PhD.
+            </p>
+
+            <div class="actions">
+
+                <a class="btn" href="https://churbro.net">
+                    Visit ChurBro ↗
+                </a>
+
+                <a class="btn" href="https://github.com/zz153/churbro">
+                    Source code ↗
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="feature-visual"
+             aria-label="ChurBro technical approach">
+
+            <p class="kicker">How it works</p>
+
+            <div>
+                <span>Collect</span>
+                <strong>Playwright</strong>
+            </div>
+
+            <div>
+                <span>Compare</span>
+                <strong>Price per kg</strong>
+            </div>
+
+            <div>
+                <span>Deliver</span>
+                <strong>Static JSON API</strong>
+            </div>
+
+        </div>
+
+    </article>
+
+    <div class="grid">
+
+        <article class="tile">
+
+            <p class="kicker">Healthcare · Concept</p>
+
+            <h3>Recovery Fingerprint</h3>
+
+            <p>
+                Exploring a data-driven approach to understanding
+                individual recovery patterns. An early-stage concept.
+            </p>
+
+        </article>
+
+        <article class="tile">
+
+            <p class="kicker">Science communication</p>
+
+            <h3>Future With a Pulse</h3>
+
+            <p>
+                A science communication initiative exploring
+                the intersection of AI, health and biomedical research.
+            </p>
+
+        </article>
+
+        <article class="tile">
+
+            <p class="kicker">Learning · In progress</p>
+
+            <h3>Applied AI &amp; data projects</h3>
+
+            <p>
+                Developing my practical capabilities in Python,
+                machine learning and AI through postgraduate
+                study and independent experiments.
+            </p>
+
+            <a href="https://github.com/zz153">
+                Explore GitHub ↗
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- RESEARCH -->
+
+<section id="research" class="section">
+
+    <p class="section-label">04 / Biomedical science</p>
+
+    <h2>Research &amp; computational projects.</h2>
+
+    <p class="section-subtitle">
+        From wet-lab RNA therapeutics to open-source genomics
+        pipelines and translational research.
+    </p>
+
+    <div class="grid">
+
+        <div class="research-card">
+
+            <div class="research-icon">🧬</div>
+
+            <h3>RNA Therapeutics for Brain Cancer</h3>
+
+            <p>
+                Contributed to MBIE-funded programmes developing
+                lipid nanoparticle encapsulations for small
+                molecules and RNA-based therapeutic strategies
+                for brain cancer and Parkinson’s disease.
+            </p>
+
+            <span class="research-tag">MBIE Funded</span>
+
+        </div>
+
+        <div class="research-card">
+
+            <div class="research-icon">💉</div>
+
+            <h3>Computational Vaccine Design</h3>
+
+            <p>
+                Developed multi-lineage influenza vaccine pipelines
+                (H1N1, H3N2, VicB) using phylogenetics, evolutionary
+                distance analysis and immunoinformatics through
+                the NZ RNA Platform Grant.
+            </p>
+
+            <span class="research-tag">NZ RNA Platform</span>
+
+            <a href="https://github.com/zz153/flu-vaccine-design-distance-analysis">
+                View repository ↗
+            </a>
+
+        </div>
+
+        <div class="research-card">
+
+            <div class="research-icon">🎯</div>
+
+            <h3>GBM Neoantigen Discovery</h3>
+
+            <p>
+                Computational pipeline for clonal neoantigen
+                identification in IDH-wildtype GBM using TCGA
+                mutation data, VAF-based clonality filtering,
+                and NetMHCpan-4.2 HLA binding prediction.
+            </p>
+
+            <span class="research-tag">Preprint 2025</span>
+
+            <a href="https://github.com/zz153/GBM_Neoantigen_Pipeline">
+                View repository ↗
+            </a>
+
+        </div>
+
+        <div class="research-card">
+
+            <div class="research-icon">🔗</div>
+
+            <h3>ceRNA Networks in Brain Cancer</h3>
+
+            <p>
+                Published analysis of competing endogenous RNA
+                networks revealing clinically relevant hub lncRNAs
+                in GBM across TCGA and GTEx cohorts using ENCORI
+                and miRTarBase interaction data.
+            </p>
+
+            <span class="research-tag">Published 2026</span>
+
+            <a href="https://github.com/zz153/GBM_lncRNA_Networks">
+                View repository ↗
+            </a>
+
+        </div>
+
+        <div class="research-card">
+
+            <div class="research-icon">📊</div>
+
+            <h3>Survival Biomarker Frameworks</h3>
+
+            <p>
+                Reproducible cross-cohort survival biomarker
+                discovery pipeline integrating TCGA, GTEx, and
+                CGGA with Cox regression, permutation benchmarking,
+                and meta-analysis for robust biomarker identification.
+            </p>
+
+            <span class="research-tag">Open Source</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PUBLICATIONS -->
+
+<section class="section" id="publications">
+
+    <p class="section-label">05 / Research output</p>
+
+    <h2>Selected publications</h2>
+
+    <p class="section-subtitle">
+        21 peer-reviewed publications spanning RNA biology,
+        cancer therapeutics, computational genomics,
+        and drug discovery.
+    </p>
+
+    <div class="pub-list">
+
+        <div class="pub-item">
+
+            <span class="pub-year">2026</span>
+
+            <div>
+
+                <p class="pub-title">
+                    Comprehensive ceRNA Profiling Uncovers
+                    Clinically Relevant Hub lncRNAs in Glioblastoma
+                </p>
+
+                <p class="pub-meta">
+                    Rana Z*, Grans J.
+                    Bioinformatics and Biology Insights
+                    (IF: 3.8) · *Corresponding author
+                </p>
+
+                <a class="pub-link"
+                   href="https://doi.org/10.1177/11779322251411169"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    doi: 10.1177/11779322251411169 →
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="pub-item">
+
+            <span class="pub-year">2025</span>
+
+            <div>
+
+                <p class="pub-title">
+                    Computational Identification of Clonal
+                    Neoantigens in IDH-Wildtype Glioblastoma
+                    Through Integrated Genomic Filtering
+                    and HLA Prediction
+                </p>
+
+                <p class="pub-meta">
+                    Rana Z. Research Square (Preprint)
+                </p>
+
+                <a class="pub-link"
+                   href="https://doi.org/10.21203/rs.3.rs-8351369/v1"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    doi: 10.21203/rs.3.rs-8351369/v1 →
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="pub-item">
+
+            <span class="pub-year">2022</span>
+
+            <div>
+
+                <p class="pub-title">
+                    Exploring the Mechanism and Suggesting HDAC
+                    Inhibitors in AR-null Prostate Cancer Using
+                    Multivariate Analyses and Data-Mining Techniques
+                </p>
+
+                <p class="pub-meta">
+                    Rana Z, Smith PF, Rosengren RJ.
+                    Bioinformatics and Biology Insights (IF: 2.1)
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="pub-item">
+
+            <span class="pub-year">2021</span>
+
+            <div>
+
+                <p class="pub-title">
+                    Anti-proliferative, Anti-angiogenic and Safety
+                    Profiles of Novel HDAC Inhibitors for Metastatic
+                    Castration-Resistant Prostate Cancer
+                </p>
+
+                <p class="pub-meta">
+                    Rana Z et al. Pharmaceuticals (IF: 5.9)
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="pub-item">
+
+            <span class="pub-year">2020</span>
+
+            <div>
+
+                <p class="pub-title">
+                    A Multitargeted Approach: Organorhodium
+                    Anticancer Agent Based on Vorinostat
+                    as a Potent Histone Deacetylase Inhibitor
+                </p>
+
+                <p class="pub-meta">
+                    Hanif M, Arshad J, Rana Z et al.
+                    Angewandte Chemie International Edition (IF: 15.3)
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <p style="margin-top:2rem; text-align:center;">
+
+        <a class="btn btn-outline"
+           href="https://scholar.google.com/citations?user=tHFOZsAAAAAJ&amp;hl=en"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            View all publications on Google Scholar →
+
+        </a>
+
+    </p>
+
+</section>
+
+<!-- COMMUNITY -->
+
+<section class="section" id="community">
+
+    <p class="section-label">06 / Community</p>
+
+    <h2>Beyond the day job</h2>
+
+    <p class="section-subtitle">
+        Science, culture, and care — connecting communities
+        in Dunedin and beyond.
+    </p>
+
+    <div class="community-grid">
+
+        <div class="community-card">
+
+            <h3>Radio Host — Chit Chat with PAO</h3>
+
+            <p>
+                Fortnightly programme on OAR FM 105.4 exploring
+                culture, science, and social issues. Recipient
+                of the Multilingual Programme Award. Available
+                on Spotify and Apple Podcasts (2024–Present).
+            </p>
+
+        </div>
+
+        <div class="community-card">
+
+            <h3>Science Outreach</h3>
+
+            <p>
+                Workshops at the NZ International Science Festival
+                (2025) and STEM events at Bait al-Hikam for refugee
+                and migrant communities. Making science accessible
+                to those who need it most.
+            </p>
+
+        </div>
+
+        <div class="community-card">
+
+            <h3>Pakistan Community of Otago</h3>
+
+            <p>
+                President (2024–2025) · Sports &amp; Wellbeing
+                Officer (2022–Present). Led events with 1500+
+                attendees, secured community funding, featured
+                in Otago Daily Times.
+            </p>
+
+        </div>
+
+        <div class="community-card">
+
+            <h3>Cancer Society Volunteer</h3>
+
+            <p>
+                Supported cancer awareness campaigns, fundraising,
+                and patient-support activities with Cancer Society
+                New Zealand (2018–2020).
+            </p>
+
+        </div>
+
+        <div class="community-card">
+
+            <h3>Mental Health Advocacy</h3>
+
+            <p>
+                Wrote youth mental health commentary in
+                The Express Tribune, raising awareness of
+                community health challenges (2014–2016).
+            </p>
+
+            <a href="https://tribune.com.pk/author/4141/zohaib-amjad"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Read articles →
+
+            </a>
+
+        </div>
+
+        <div class="community-card">
+
+            <h3>Cricket</h3>
+
+            <p>
+                Selected for Oman Under-19 national cricket team
+                (2008). Represented Sri Lankan School Muscat
+                (2006–2010). Recipient of School Colours Award
+                for sporting achievement.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MUSIC -->
+
+<section id="music" class="section">
+
+    <p class="section-label">07 / Creative work</p>
+
+    <h2>Music beyond the lab.</h2>
+
+    <div class="two">
+
+        <div>
+
+            <p>
+                Music connects me to culture and community.
+                I perform Urdu and Punjabi songs and explore
+                electronic dance music, contemporary South Asian
+                pop and other musical influences through
+                independent production.
+            </p>
+
+            <p>
+                Recent creative projects include
+                <strong>Follow Da Tinka</strong>
+                and new electronic dance and Bollywood-inspired tracks.
+            </p>
+
+            <a class="btn btn-outline"
+               href="https://open.spotify.com/track/6S5txxsisWuILDyNzRt6kA">
+
+                Listen to featured track on Spotify ↗
+
+            </a>
+
+        </div>
+
+        <div>
+
+            <iframe class="music-embed"
+                    title="Featured Spotify track"
+                    src="https://open.spotify.com/embed/track/6S5txxsisWuILDyNzRt6kA"
+                    height="152"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+
+            </iframe>
+
+            <p class="music-note">
+                Featured recording from my existing music portfolio.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- CONTACT -->
+
+<footer class="footer" id="contact">
+
+    <div class="wrap">
+
+        <p class="kicker" style="color:#c9e2d7">
+            08 / Contact
+        </p>
+
+        <h2>Let's connect.</h2>
+
+        <p>
+            Open to conversations and collaborations in data
+            analytics, AI, biomedical research, technology
+            and science communication.
+        </p>
+
+        <p>
+            Dunedin, New Zealand ·
+
+            <a href="mailto:Zohaib.rana@otago.ac.nz">
+                Zohaib.rana@otago.ac.nz
+            </a>
+
+        </p>
+
+        <div class="footer-links">
+
+            <a href="https://www.linkedin.com/in/zohaib-rana">
+                LinkedIn ↗
+            </a>
+
+            <a href="https://github.com/zz153">
+                GitHub ↗
+            </a>
+
+            <a href="https://scholar.google.com/citations?user=tHFOZsAAAAAJ&amp;hl=en">
+                Google Scholar ↗
+            </a>
+
+            <a href="https://orcid.org/0000-0002-5171-501X">
+                ORCID ↗
+            </a>
+
+            <a href="https://churbro.net">
+                ChurBro ↗
+            </a>
+
+        </div>
+
+        <small>
+            &copy; <span id="year">2026</span>
+            Zohaib Rana, PhD · Updated December 2026
+        </small>
+
+    </div>
+
 </footer>
 
+<!-- MOBILE NAVIGATION AND AUTOMATIC COPYRIGHT YEAR -->
+
 <script>
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-            e.preventDefault();
-            const t = document.querySelector(a.getAttribute('href'));
-            if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('.nav-links');
+
+menu.addEventListener('click', () => {
+
+    const open = nav.classList.toggle('open');
+
+    menu.setAttribute('aria-expanded', String(open));
+
+});
+
+nav.querySelectorAll('a').forEach(a => {
+
+    a.addEventListener('click', () => {
+
+        nav.classList.remove('open');
+
+        menu.setAttribute('aria-expanded', 'false');
+
     });
 
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.1 });
+});
 
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+document.querySelector('#year').textContent =
+    new Date().getFullYear();
 
-    window.addEventListener('scroll', () => {
-        const nav = document.querySelector('nav');
-        nav.style.boxShadow = window.scrollY > 50 ? '0 2px 20px rgba(0,0,0,0.08)' : 'none';
-    });
 </script>
+
 </body>
 </html>
+
